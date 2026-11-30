@@ -30,4 +30,4 @@ complexipy>=9.0.0,<10
 # certifi before 2026.10.19 bundles the emSign roots with compromised
 # intermediate keys (GHSA-6q48-6c7w-9gw2); pip-audit reaches it through
 # requests.
-certifi>=2026.10.23
+certifi>=2026.11.20
