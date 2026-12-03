@@ -4,6 +4,11 @@
 
 The extension ships at the pain001 suite's version.
 
+## 0.0.92
+
+- Release with pain001-lsp 0.0.92. Editor diagnostics and commands are unchanged.
+- The `minimatch` override moves to `^11.0.8` (lockfile 11.0.9), clearing GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 and GHSA-c859-jr93-m5j4.
+
 ## 0.0.91
 
 - Release with pain001-lsp 0.0.91. Editor diagnostics and commands are unchanged.
