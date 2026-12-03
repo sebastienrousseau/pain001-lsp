@@ -9,8 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.92] - 2026-12-03
+
 ### Changed
 
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo), which signs
+  this release's commits and tag, so `git verify-tag` against
+  `KEYS.asc` succeeds for them.
+- Release 0.0.92 in lockstep with the pain001 suite, and requires
+  pain001 0.0.92 (floor raised in `pyproject.toml` and
+  `requirements/runtime.in`). `poetry.lock` and the hash-pinned sets
+  move pain001 to 0.0.92 and pyyaml from 6.0.3 to 6.0.4, the floor
+  pain001 0.0.92 now declares. The VS Code extension manifest follows
+  the version.
 - Dependency updates folded in from Dependabot (#125 to #130):
 
   | Package | From | To | Where |
@@ -22,9 +35,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | github/codeql-action | 4.39.4 | 4.39.5 | CodeQL and Scorecard workflows |
   | sigstore/cosign-installer | 4.1.3 | 4.1.4 | Release workflow |
   | anchore/sbom-action | 0.24.3 | 0.24.4 | Release workflow |
+  | pain001 check-ecosystem action | 0.0.91 | 0.0.92 | Suite Consistency workflow |
 
   None of them reaches the published package: its runtime set
-  (`requirements/runtime.txt`) is unchanged.
+  (`requirements/runtime.txt`) changes only in the pain001 and
+  pyyaml pins.
 
 ### Security
 
