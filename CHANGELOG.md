@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency updates folded in from Dependabot (#125 to #130):
+
+  | Package | From | To | Where |
+  | --- | --- | --- | --- |
+  | packaging | 26.3 | 26.4 | `pyproject.toml` dev group (floor `>=26.4`, also `requirements/ci.in`), ci, audit, build and docs sets |
+  | certifi | 2026.10.23 | 2026.11.20 | audit, build, ci and docs sets (floor `>=2026.11.20`) |
+  | dulwich | 1.2.21 | 1.2.22 | build set (floor `>=1.2.22`) |
+  | poetry | 2.5.1 | 2.5.2 | build set |
+  | github/codeql-action | 4.39.4 | 4.39.5 | CodeQL and Scorecard workflows |
+  | sigstore/cosign-installer | 4.1.3 | 4.1.4 | Release workflow |
+  | anchore/sbom-action | 0.24.3 | 0.24.4 | Release workflow |
+
+  None of them reaches the published package: its runtime set
+  (`requirements/runtime.txt`) is unchanged.
+
+### Security
+
+- The VS Code extension's `minimatch` override moves from `^11.0.1`
+  to `^11.0.8` and its lockfile from 11.0.3 to 11.0.9, clearing
+  GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 and GHSA-c859-jr93-m5j4
+  (Dependabot alerts #30 and #31). Dependabot could not make this
+  update itself because the version comes from the override.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
