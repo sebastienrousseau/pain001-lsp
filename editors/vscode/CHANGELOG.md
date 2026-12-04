@@ -4,6 +4,10 @@
 
 The extension ships at the pain001 suite's version.
 
+## 0.0.94
+
+- Release with pain001-lsp 0.0.94. Editor diagnostics and commands are unchanged.
+
 ## 0.0.93
 
 - Release with pain001-lsp 0.0.93. Editor diagnostics and commands are unchanged.

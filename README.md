@@ -67,7 +67,7 @@
 python -m pip install pain001-lsp
 ```
 
-> **Latest release: v0.0.93**: released with pain001 0.0.93. Diagnostics,
+> **Latest release: v0.0.94**: released with pain001 0.0.94. Diagnostics,
 > completion and the editor commands are unchanged; the package now
 > requires pain001 0.0.93.
 
