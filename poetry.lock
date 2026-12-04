@@ -1150,14 +1150,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.92"
+version = "0.0.93"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.92-py3-none-any.whl", hash = "sha256:1778356046eac633aca1618c1538f66a444edddb4bfa9e5e7088f53379672a62"},
-    {file = "pain001-0.0.92.tar.gz", hash = "sha256:52e67a354e57a3f428cafc20717c3e0952b2c1519feccce926c3f18ecc72a6a6"},
+    {file = "pain001-0.0.93-py3-none-any.whl", hash = "sha256:edc9b93c81c9e688469c7b70af7bfa622c40a370f6aa7a4388e2a14fc0235733"},
+    {file = "pain001-0.0.93.tar.gz", hash = "sha256:87678f7c3758b472e383657eb6c31604a52d4353b946cebd09f4e33677d39272"},
 ]
 
 [package.dependencies]
@@ -1948,4 +1948,4 @@ docs = ["jinja2", "sphinx", "sphinx_rtd_theme"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "7297f89da0f33f5ba098a46deef15cec045c4eff5c1eee5da338e32074b24d7d"
+content-hash = "0f8ef4eb9d21623e49505025b3cad1ae30e2c6477ba7df7f845d5aa7123fb68a"
