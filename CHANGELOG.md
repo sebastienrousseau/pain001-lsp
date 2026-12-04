@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.93] - 2026-12-04
+
+### Changed
+
+- Release 0.0.93 in lockstep with the pain001 suite, and requires
+  pain001 0.0.93 (floor raised in `pyproject.toml` and
+  `requirements/runtime.in`). `poetry.lock` and the hash-pinned sets
+  move pain001 to 0.0.93. Diagnostics, completion, hover and the
+  editor commands are unchanged. The VS Code extension manifest
+  follows the version.
+- SPDX headers, `CITATION.cff` and the package authors field name the
+  GitHub noreply address instead of a personal one, as the core does.
+  Signing identities are unchanged: `KEYS.asc` still names the address
+  the keys were issued for, so existing signed tags verify.
+- `tests/test_suite_conformance.py` is the core's new canonical copy,
+  whose SPDX line changed the same way.
+- Suite Consistency pins the core's check-ecosystem action at
+  `8d2058a`, the pain001 v0.0.93 release commit (was `d1fa880`,
+  0.0.92).
+
 ## [0.0.92] - 2026-12-03
 
 ### Changed
