@@ -13,7 +13,7 @@ dynamic = [
 [tool.poetry]
 version = "0.0.92"
 description = "Language Server Protocol (LSP) server for authoring pain001 ISO 20022 Customer Credit Transfer Initiation data files."
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 readme = "README.md"
 repository = "https://github.com/sebastienrousseau/pain001-lsp"
 homepage = "https://pain001.com"
