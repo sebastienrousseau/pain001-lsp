@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.95] - Unreleased
 
+### Security
+
+- The VS Code extension's lockfile moves minimatch 11.0.9 to 11.0.10,
+  fixing GHSA-3924-r96c-gp9w (low). Folded from Dependabot #135.
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed
