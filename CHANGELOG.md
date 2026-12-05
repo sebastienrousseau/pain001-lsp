@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.94] - 2026-12-05
+
+### Changed
+
+- Release 0.0.94 in lockstep with the pain001 suite, and requires
+  pain001 0.0.94 (floor raised in `pyproject.toml` and
+  `requirements/runtime.in`). `poetry.lock` and the hash-pinned sets
+  move pain001 to 0.0.94; the core changes nothing beyond its version,
+  so nothing else moves. Diagnostics, completion, hover and the editor
+  commands are unchanged. The VS Code extension manifest follows the
+  version.
+- Suite Consistency pins the core's check-ecosystem action at
+  `ab0d84c`, the pain001 v0.0.94 release commit (was `8d2058a`,
+  0.0.93).
+
 ## [0.0.93] - 2026-12-04
 
 ### Changed
