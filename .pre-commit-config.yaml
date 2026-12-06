@@ -27,7 +27,7 @@ repos:
     hooks:
       - id: black
         # Vendored and checksummed (see [tool.black] in pyproject.toml).
-        exclude: ^tests/test_suite_conformance\.py$
+        exclude: ^tests/test_suite_conformance.*\.py$
 
   # Spelling, configured in pyproject.toml [tool.codespell]; the
   # docs-lint workflow runs the same check.
