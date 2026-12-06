@@ -35,6 +35,6 @@ Before any feature, fix or release work: open Dependabot PRs and alerts, code-sc
 
 ## 4. Leave Alone
 
-- `tests/test_suite_conformance.py` is a vendored, checksummed copy shared across the suite; it is excluded from black for that reason.
+- `tests/test_suite_conformance.py` and `tests/test_suite_conformance_tooling.py` are vendored, checksummed copies of the canonical ones in code-portfolio-compliance (`suite_conformance/`, rolled out with `tools/suite_rollout.py`), shared across the suite repositories; change them there, never here. They are excluded from black for that reason.
 - `poetry.lock` and `requirements/*.txt` are generated (`poetry lock`, and the `uv pip compile` command in each file's header); never hand-edit them.
 - `.github/demo.gif` is rendered from `.github/demo.tape` by `make demo`; never edit it by hand.

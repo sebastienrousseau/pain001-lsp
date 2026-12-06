@@ -91,7 +91,8 @@ tests/
                                 the release and CI helpers under scripts/
   test_workflow_pinning.py      every CI install is hash-pinned
   test_headers.py               SPDX headers
-  test_suite_conformance.py     the family-wide rules; vendored, do not edit here
+  test_suite_conformance*.py    the family-wide rules; vendored from
+                                code-portfolio-compliance, edited there only
 examples/                       numbered scripts; every one runs in CI
 benches/                        the diagnostics benchmark
 fuzz/                           Atheris harness for the document handlers
