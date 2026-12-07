@@ -7,10 +7,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.96] - 2026-12-07
 
 ### Changed
 
+- Release 0.0.96 in lockstep with the pain001 suite, and requires
+  pain001 0.0.96 (floor raised in `pyproject.toml` and
+  `requirements/runtime.in`). Diagnostics, completion, hover and the
+  editor commands behave as in 0.0.95. Suite Consistency pins the
+  core's ecosystem check at `54a865e`, the pain001 v0.0.96 release
+  commit.
+- Dependency updates from Dependabot #139 to #141 and #144 to #146:
+  mutmut 3.10.0, soupsieve 4.1.4, filelock 4.3.3 and virtualenv
+  21.16.0 in the development and hash-pinned sets, and three GitHub
+  Actions in the docs-lint, release and VS Code extension workflows.
+  pygls 3.0.0 (#142, #143) is not taken: the core's `lsp` extra still
+  declares `pygls >=2.1,<3`, and the two must install together.
 - The shared suite conformance file is split by theme into
   `tests/test_suite_conformance.py` (versioning, the coverage gate, the
   Python floor) and `tests/test_suite_conformance_tooling.py` (shipped

@@ -1027,14 +1027,14 @@ files = [
 
 [[package]]
 name = "mutmut"
-version = "3.8.1"
+version = "3.10.0"
 description = "mutation testing for Python 3"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "mutmut-3.8.1-py3-none-any.whl", hash = "sha256:e424d72c0557b6a52a721d9b71e2d18eb9590af746db0bbad50b71e8d4d8ed78"},
-    {file = "mutmut-3.8.1.tar.gz", hash = "sha256:9fb7cfc23caabff22a938e33b8d34317f5fa79b1deab82642cd5e014f3f400aa"},
+    {file = "mutmut-3.10.0-py3-none-any.whl", hash = "sha256:b97a9de08e33c1548ab74abdb23c04536ed6ea11a73cea5951e05dcca24758bb"},
+    {file = "mutmut-3.10.0.tar.gz", hash = "sha256:2448fb3ce300a8d54d5e01a088f41bc573b216ab23a9f1b07a7514968e84ef14"},
 ]
 
 [package.dependencies]
@@ -1150,14 +1150,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.95"
+version = "0.0.96"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.95-py3-none-any.whl", hash = "sha256:45ca2dd6796b40a2f6bd9229d5f2ce4e6cd22c9255c1ff3827f9ad3ede4f05ec"},
-    {file = "pain001-0.0.95.tar.gz", hash = "sha256:362c57926a89691541c8f4ba2eaa2b91a54a203f8ee9144cf299fa6faee5f236"},
+    {file = "pain001-0.0.96-py3-none-any.whl", hash = "sha256:20fd4915193979fde613c9079dca001569adf89364765ddf26fa410bf98cc1a5"},
+    {file = "pain001-0.0.96.tar.gz", hash = "sha256:672e956c741f0260336f915b5de2795baef1174581da65df52879de488192099"},
 ]
 
 [package.dependencies]
@@ -1170,17 +1170,17 @@ rich = ">=15.0.0,<16"
 xmlschema = ">=4.3.2,<5.0.0"
 
 [package.extras]
-api = ["fastapi (>=0.165.0)", "opentelemetry-api (>=1.45.2,<2)", "uvicorn[standard] (>=0.54.0)"]
+api = ["fastapi (>=0.165.0)", "opentelemetry-api (>=1.45.2,<2)", "uvicorn[standard] (>=0.55.0)"]
 camt = ["camt053 (>=0.0.26,<1)"]
-fast = ["lxml (>=6.1.3,<7)"]
+fast = ["lxml (>=6.2.1,<7)"]
 gpg = ["python-gnupg (>=0.5.7,<1)"]
 lsp = ["pygls (>=2.1,<3)"]
 mcp = ["mcp (>=2.3.0,<3)"]
 otel = ["certifi (>=2026.10.19)", "opentelemetry-api (>=1.45.2,<2)", "opentelemetry-exporter-otlp-proto-http (>=1.45.2,<2)", "opentelemetry-sdk (>=1.45.2,<2)"]
 parquet = ["pyarrow (>=26.0.1,<27.0.0)"]
-redis = ["redis (>=8.1.0,<9)"]
+redis = ["redis (>=8.2.0,<9)"]
 rules = ["cel-python (>=0.5,<0.6)", "holidays (>=0.109,<1)"]
-sign = ["cryptography (>=50.0.2,<51)", "lxml (>=6.1.3,<7)"]
+sign = ["cryptography (>=50.0.2,<51)", "lxml (>=6.2.1,<7)"]
 upload = ["paramiko (>=5.1.0,<6)"]
 
 [[package]]
@@ -1948,4 +1948,4 @@ docs = ["jinja2", "sphinx", "sphinx_rtd_theme"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "bd3d7f0e104032dab5df02c1b22c807591277b849fe137f06946ceb713d1d676"
+content-hash = "cf2c23887d733a33dd64f694f6d6ccedc9a1e30f6c1aaba6dace6ac88add8435"
