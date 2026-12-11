@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-lsp logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-lsp/v1/logos/pain001-lsp.svg" alt="pain001-lsp logo" width="128" />
 </p>
 
 <h1 align="center">pain001-lsp</h1>
@@ -13,19 +13,17 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-lsp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-lsp/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://pypi.org/project/pain001-lsp/"><img src="https://img.shields.io/pypi/v/pain001-lsp?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.com/pain001-lsp/"><img src="https://img.shields.io/badge/docs-pain001--lsp-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-lsp/"><img src="https://img.shields.io/badge/docs-manual-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-lsp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-lsp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.11%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11 or newer" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.97.gif" alt="pain001-lsp demo: the diagnostics, completion and hover helpers the server runs on every edit, then the missing-fields quick fix, against sample payment records" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.98.gif" alt="pain001-lsp demo: the diagnostics, completion and hover helpers the server runs on every edit, then the missing-fields quick fix, against sample payment records" width="100%" />
 </p>
 
 ---
-
-<!-- The manual (docs/readme.md) includes this file from here on. -->
 
 ## Contents
 
@@ -67,12 +65,12 @@
 python -m pip install pain001-lsp
 ```
 
-> **Latest release: v0.0.97**: released with pain001 0.0.97. Diagnostics,
-> completion and the editor commands are unchanged; the package now
-> requires pain001 0.0.97.
+> **Latest release: v0.0.98**: released with pain001 0.0.98. Diagnostics,
+> completion and the editor commands are unchanged; pre-tag CI keeps
+> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI.
 
 The package installs a `pain001-lsp` console command and pulls in the core
-[`pain001`][pain001] library, [`pygls`][pygls] and `jsonschema`. To keep the
+[`pain001`](https://github.com/sebastienrousseau/pain001) library, [`pygls`](https://github.com/openlawlibrary/pygls) and `jsonschema`. To keep the
 command on your `PATH` without touching a project environment:
 
 ```sh
@@ -173,7 +171,7 @@ print(missing_required_fields({"id": "MSG-0001"})[:3])
 ## The pain001-lsp ecosystem
 
 `pain001-lsp` is one of the fourteen repositories of the pain001 suite, built
-around the [`pain001`][pain001] library for ISO 20022 customer credit
+around the [`pain001`](https://github.com/sebastienrousseau/pain001) library for ISO 20022 customer credit
 transfer initiation (`pain.001`) files. Every member ships the same version,
 the core first, and every interface calls the core's validators and
 schemas, so the editor, the command line, the REST API and an AI agent
@@ -182,14 +180,14 @@ apply the same rules.
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
 | [`pain001`](https://github.com/sebastienrousseau/pain001) | Core library, CLI and REST API: generate and validate ISO 20022 payment files from CSV, JSON and other data | You produce payment files in code, scripts or a service |
-| [`pain001-lsp`](#install) | Language Server for the payment-data records that drive generation | You author or review those records in an editor: **this package** |
 | [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server exposing the library as agent tools | You work with payment data from an AI assistant |
+| **`pain001-lsp`** | Language Server for the payment-data records that drive generation | You author or review those records in an editor (this package) |
 | [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 requests for transfer to `pain.001` flat records | Your transfers still arrive as MT101 |
 | [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel `.xlsx` reader for flat-record payment data | Finance teams keep payments in a spreadsheet |
 | [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
 | [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
 | [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
-| [pain001.com](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [`pain001.com`](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
 | [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
 | [`pain001-sdk-java`](https://github.com/sebastienrousseau/pain001-sdk-java) | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
 | [`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
@@ -381,7 +379,7 @@ The server reads only the document text the editor sends over stdio. It
 opens no network socket, executes nothing from the document, takes no file
 path from the client, and parses JSON with the standard library; a document
 that does not parse yields one diagnostic, never an exception. The document
-handlers are fuzzed with [Atheris][atheris] on every change and weekly (see
+handlers are fuzzed with [Atheris](https://github.com/google/atheris) on every change and weekly (see
 [`fuzz/`](https://github.com/sebastienrousseau/pain001-lsp/tree/main/fuzz/)). Actions are pinned by SHA, the container base image by
 digest, every `pip` install is hash-pinned, workflow tokens are
 least-privilege, and releases carry SLSA provenance, PEP 740 attestations,
@@ -432,8 +430,6 @@ This project is dual-licensed under either:
 
 at your option. Any contribution submitted for inclusion is licensed the same
 way, without additional terms. Dependencies keep their own licences. Built on
-[pygls][pygls] and [lsprotocol](https://github.com/microsoft/lsprotocol).
+[pygls](https://github.com/openlawlibrary/pygls) and [lsprotocol](https://github.com/microsoft/lsprotocol).
 
-[atheris]: https://github.com/google/atheris
-[pain001]: https://github.com/sebastienrousseau/pain001
-[pygls]: https://github.com/openlawlibrary/pygls
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.

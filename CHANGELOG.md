@@ -7,6 +7,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.98] - 2026-12-11
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite across the language server,
+  VS Code extension (`pain001-lsp-json`), citation, security policy, and
+  packaging docs; keeps `pain001 >= 0.0.97, < 1` on pre-tag branches until core
+  0.0.98 publishes on PyPI, while enforcing `0.0.98` on `refs/tags/v*` builds
+  (`scripts/verify_versions.py`, `.github/workflows/release.yml`).
+- Aligned `README.md` with the canonical portfolio standard: dedicated
+  `pain001-lsp` logo on `cloudcdn.pro`, `docs-manual` badge, `demo-0.0.98.gif`
+  preview, bolded row in the 14-component ecosystem table, and linked author
+  copyright footer.
+- Hardened `.clusterfuzzlite/build.sh` to load the source checkout via
+  `PYTHONPATH` over hash-pinned `requirements/runtime.txt`, clearing OpenSSF
+  Scorecard `Pinned-Dependencies` alert #78.
+
 ## [0.0.97] - 2026-12-11
 
 ### Added
@@ -753,12 +770,12 @@ Brings this repository onto the **suite conformance gate**.
 
 ### Added
 
-- **`benches/bench_diagnostics.py`** — how long the editor waits.
+- **`benches/bench_diagnostics.py`** - how long the editor waits.
 
   A language server is not measured in throughput. It is measured against
   a person typing: the client recomputes diagnostics on every change, so
   the only question is whether the answer arrives before the user
-  notices. The table marks two thresholds — **16 ms** (one frame, feels
+  notices. The table marks two thresholds - **16 ms** (one frame, feels
   instantaneous) and **100 ms** (the limit of "reacting instantly").
 
   The number to read is the **budget**: how large a document stays
@@ -778,16 +795,16 @@ Brings this repository onto the **suite conformance gate**.
   input and slow on invalid input is slowest exactly when the editor
   calls it most.
 
-  Nothing asserts a timing threshold — wall-clock is not comparable
+  Nothing asserts a timing threshold - wall-clock is not comparable
   between machines, and a flaky performance gate teaches people to
   ignore red. CI runs `--quick`, so a benchmark that stops compiling
   fails the build rather than rotting.
 
-  This server sits comfortably inside the interactive band — 0.08 ms per
-  record, a budget of roughly 1,200 records — and returns immediately on
+  This server sits comfortably inside the interactive band - 0.08 ms per
+  record, a budget of roughly 1,200 records - and returns immediately on
   malformed input rather than doing partial work.
 
-- **`tests/test_suite_conformance.py`** — invariants shared by every
+- **`tests/test_suite_conformance.py`** - invariants shared by every
   repository in the suite, vendored from one canonical copy and
   checksummed by its own test.
 
@@ -807,7 +824,7 @@ Brings this repository onto the **suite conformance gate**.
   locally measured no coverage at all: the developer saw green and learned
   otherwise from the build.
 
-  The gate itself was never missing — CI has always run
+  The gate itself was never missing - CI has always run
   `--cov-fail-under=100`, so nothing could regress onto `main` unnoticed.
   What was missing was the local half of it.
 
@@ -833,7 +850,7 @@ the run, locally as well as in CI.
 
 - **The bundled JSON Schema is cached.** Every interactive entry point
   goes through `_load_schema`, which re-read and re-parsed it from disk
-  on each call — a file read and a JSON parse per keystroke, to answer
+  on each call - a file read and a JSON parse per keystroke, to answer
   from data that ships read-only inside the package and cannot change
   at runtime.
 
@@ -843,7 +860,7 @@ the run, locally as well as in CI.
   | `hover_text` | 0.0794ms | **0.0002ms** (478x) |
   | `missing_required_fields` | 0.0816ms | **0.0004ms** (196x) |
 
-  Not user-visible — 0.08ms is imperceptible — so this is waste removed
+  Not user-visible - 0.08ms is imperceptible - so this is waste removed
   rather than latency fixed. It surfaced from benchmarking: three
   functions measuring identically to three decimal places were not three
   measurements, they were the same file read three times.
@@ -852,14 +869,14 @@ the run, locally as well as in CI.
 
 - **Benchmarks for completion, hover and the missing-field check**, the
   per-keystroke paths the 0.0.61 set did not cover. The guard is a
-  property rather than a threshold — at microsecond scale any wall-clock
+  property rather than a threshold - at microsecond scale any wall-clock
   bound loose enough for CI would not notice the cache being removed, so
   the test asserts the schema is not re-read across 150 interactive
   calls.
 
 - **A `locked` CI job** that installs from `poetry.lock` and runs the
   suite against the pinned set. 0.0.61 added `poetry check --lock` after
-  finding the lock silently stale, but nothing installed from it — so it
+  finding the lock silently stale, but nothing installed from it - so it
   proved the lock matched `pyproject.toml` and nothing about whether the
   pinned versions worked. The pip-based jobs still install against the
   live range; the two answer different questions.
@@ -874,7 +891,7 @@ improvement comes from the core.
 - **Diagnostics are 3-6x faster**, because `pain001` 0.0.61 fixed a
   quadratic in `pain001.lsp.diagnostics`. Each cell's character span was
   computed by re-splitting the line and summing the lengths of every
-  preceding cell, once per cell — and eagerly, before knowing whether
+  preceding cell, once per cell - and eagerly, before knowing whether
   there was anything to report, so a clean document paid the whole cost
   to produce no diagnostics. That is the common case in an editor, on
   every keystroke.
@@ -904,7 +921,7 @@ The `pain001>=0.0.55` floor is deliberately unchanged, which is worth
 stating because the core's 0.0.60 does contain a pygls 1.x -> 2.x
 migration and this package requires `pygls>=2.1,<3`. That migration is
 confined to `pain001.lsp.server`, the core's own language-server entry
-point. This package does not import it — it imports
+point. This package does not import it - it imports
 `pain001.lsp.diagnostics`, which has no pygls dependency at all, plus
 `pain001.validation` and `pain001.constants`. `pain001.lsp.__init__`
 re-exports only from `diagnostics`, so importing the package does not
@@ -915,7 +932,7 @@ user's editor rather than at install time.
 ## [0.0.59] - 2026-08-20
 
 Rejoins lockstep with `pain001`. This package sat at 0.0.54 while the
-core reached 0.0.59 — five releases of silent drift, which is what
+core reached 0.0.59 - five releases of silent drift, which is what
 `pain001`'s suite-consistency check now reports rather than leaving a
 user to notice.
 
@@ -930,7 +947,7 @@ versioning.
 - Migrated to `pygls` 2.x (#13).
 - Dependency updates: `mypy` 2.3.0, `ruff` 0.16.2, and the grouped
   GitHub Actions bump (#9, #10, #12).
-- Dependabot config repaired — an invalid key meant github-actions
+- Dependabot config repaired - an invalid key meant github-actions
   updates were never grouped (#8).
 
 ## [0.0.54] - 2026-07-18

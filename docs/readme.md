@@ -3,5 +3,5 @@
 # pain001-lsp
 
 ```{include} ../README.md
-:start-after: <!-- The manual (docs/readme.md) includes this file from here on. -->
+:start-after: ---
 ```

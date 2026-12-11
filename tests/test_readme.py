@@ -53,17 +53,46 @@ def test_no_template_placeholder_is_left():
     assert "{{" not in _text()
 
 
-DEMO_URL = "https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.97.gif"
+LOGO_URL = "https://cloudcdn.pro/pain001-lsp/v1/logos/pain001-lsp.svg"
+DEMO_URL = "https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.98.gif"
+COPYRIGHT_LINE = (
+    'Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" '
+    'rel="author">Sebastien Rousseau</a>.'
+)
+SUITE = (
+    "pain001",
+    "pain001-mcp",
+    "pain001-lsp",
+    "pain001-loader-mt101",
+    "pain001-loader-xlsx",
+    "pain001-mockbank",
+    "pain001-plugin-template",
+    "pain001-fast",
+    "pain001.com",
+    "pain001-sdk-go",
+    "pain001-sdk-java",
+    "pain001-sdk-rust",
+    "pain001-sdk-dotnet",
+    "pain001-sdk-cpp",
+)
 
 
 def test_badges_are_28_pixel_shields_then_the_demo():
     text = _text()
+    assert f'src="{LOGO_URL}"' in text
+    assert "\u2014" not in text
+    assert text.rstrip().endswith(COPYRIGHT_LINE)
     badges = re.findall(r'<img src="([^"]+)"[^>]*height="(\d+)"', text)
-    assert len(badges) >= 6
+    assert len(badges) == 6
     assert {height for _, height in badges} == {"28"}
     assert all("style=for-the-badge" in src for src, _ in badges)
     assert text.index(f'src="{DEMO_URL}"') > text.index("height=")
     assert (ROOT / ".github" / "demo.gif").is_file()
+    section = text.split("## The pain001-lsp ecosystem", 1)[1].split(
+        "\n## ", 1
+    )[0]
+    rows = re.findall(r"^\| (?:\*\*)?\[?`?([\w.-]+)`?", section, re.MULTILINE)
+    assert tuple(r for r in rows if r not in {"Component", ":"}) == SUITE
 
 
 def test_every_image_is_an_absolute_https_url():

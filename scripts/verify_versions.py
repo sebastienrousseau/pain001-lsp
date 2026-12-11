@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -125,17 +126,31 @@ def floors(root: Path) -> dict[str, str | None]:
     return found
 
 
+def _allowed_floors(version: str) -> set[str]:
+    """Allowed ``pain001`` floors: exact version, plus ``patch - 1`` off tag refs."""
+    if os.environ.get("GITHUB_REF", "").startswith("refs/tags/v"):
+        return {version}
+    major, minor, patch = version.split(".")
+    return {version, f"{major}.{minor}.{int(patch) - 1}"}
+
+
 def check(root: Path) -> list[str]:
     """Every disagreement with ``__version__`` under ``root``."""
     version = package_version(root)
     if version is None:
         return ["pain001_lsp/__init__.py has no __version__"]
-    found = {**sources(root, version), **floors(root)}
-    return [
+    problems = [
         f"{label}: {value or 'missing'}, expected {version}"
-        for label, value in found.items()
+        for label, value in sources(root, version).items()
         if value != version
     ]
+    allowed = _allowed_floors(version)
+    problems.extend(
+        f"{label}: {value or 'missing'}, expected {version}"
+        for label, value in floors(root).items()
+        if value not in allowed
+    )
+    return problems
 
 
 def main(argv: list[str] | None = None) -> int:
