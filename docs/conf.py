@@ -71,4 +71,6 @@ linkcheck_timeout = 30
 # branch merges, and GitHub rate-limits the many blob URLs.
 linkcheck_ignore = [
     r"https://github\.com/sebastienrousseau/pain001-lsp/(blob|tree)/main/",
+    r"https://github\.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN\.md",
+    r"https://cloudcdn\.pro/.*",
 ]

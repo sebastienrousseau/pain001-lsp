@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -70,7 +71,11 @@ def test_every_image_is_an_absolute_https_url():
     sources = re.findall(r'<img src="([^"]+)"', _text())
     assert sources
     assert [src for src in sources if not src.startswith("https://")] == []
-    assert [src for src in sources if "raw.githubusercontent.com" in src] == []
+    assert [
+        src
+        for src in sources
+        if urlparse(src).hostname == "raw.githubusercontent.com"
+    ] == []
 
 
 def _python_snippets() -> list[str]:
