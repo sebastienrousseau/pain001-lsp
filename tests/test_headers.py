@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SPDX = "SPDX-License-Identifier: Apache-2.0 OR MIT"
 MARKDOWN_HEADER = f"<!-- {SPDX} -->"
 SOURCE_SUFFIXES = {".py", ".ts"}
+# Copied verbatim from the portfolio's canonical PR-TEMPLATE.md (see REUSE.toml
+# in sebastienrousseau/standards).
+VERBATIM_TEMPLATES = {".github/pull_request_template.md"}
 
 
 def _tracked() -> list[Path]:
@@ -53,6 +56,7 @@ def test_markdown_opens_with_a_terminated_spdx_comment() -> None:
         str(path.relative_to(ROOT))
         for path in _tracked()
         if path.suffix == ".md"
+        and path.relative_to(ROOT).as_posix() not in VERBATIM_TEMPLATES
         and path.read_text(encoding="utf-8").split("\n", 1)[0]
         != MARKDOWN_HEADER
     ]

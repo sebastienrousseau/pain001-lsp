@@ -946,6 +946,7 @@ def test_main_starts_the_pygls_server(monkeypatch):
     def fake_start_io(*args, **kwargs):
         calls.append((args, kwargs))
 
+    monkeypatch.setattr(sys, "argv", ["pain001-lsp"])
     monkeypatch.setattr(lsp_server.server, "start_io", fake_start_io)
     lsp_server.main()
     assert calls == [((), {})]

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   # This repo builds with poetry-core and keeps a poetry.lock, but no
-  # workflow installs from it — CI uses pip. So the lock could drift
+  # workflow installs from it: CI uses pip. So the lock could drift
   # indefinitely without anything noticing, and it had: by the time this
   # job was added it was already stale against pyproject.toml, and no
   # job had ever gone red over it.
@@ -22,7 +22,7 @@ jobs:
   # The pip jobs below install against the live dependency range, which
   # is the right default for a library: it catches a new release of a
   # dependency breaking us. But it means poetry.lock is never exercised,
-  # and a lock nobody installs from is a lock nobody can trust — which is
+  # and a lock nobody installs from is a lock nobody can trust, which is
   # how it came to be silently stale before the `lockfile` job existed.
   #
   # Checking that the lock *parses* and matches pyproject is necessary
@@ -76,11 +76,12 @@ jobs:
           fi
 
   test:
-    name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14"]
 
     steps:
@@ -106,6 +107,9 @@ jobs:
           # Only the XML report is CI-specific.
           pytest tests/ --cov-report=xml -v
 
+      - name: Validate README and execute Quick Start install snippet
+        run: pytest tests/test_readme.py -v --no-cov
+
       # The benchmark asserts no timing threshold -- wall-clock is not
       # comparable between runners, and a flaky perf gate teaches
       # people to ignore red. This proves it still runs against the
@@ -128,11 +132,11 @@ jobs:
       - name: Upload benchmark results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: benchmarks-py${{ matrix.python-version }}
+          name: benchmarks-${{ matrix.os }}-py${{ matrix.python-version }}
           path: .benchmarks/
 
       - name: Upload coverage XML
-        if: matrix.python-version == '3.12'
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: coverage-xml
@@ -160,6 +164,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -181,13 +187,26 @@ jobs:
         run: black --check pain001_lsp/ tests/ benches/ scripts/ fuzz/ examples/
 
       - name: Mypy
-        run: mypy pain001_lsp/
+        run: |
+          mypy pain001_lsp/ scripts/check_api.py scripts/check_complexity.py \
+            scripts/check_dependencies.py scripts/check_links.py \
+            scripts/check_reproducible.py scripts/gen_cli_docs.py \
+            scripts/verify_versions.py
 
       # Per-function ceilings (cyclomatic 10, cognitive 15, Halstead
       # difficulty 30, 60 lines; 500 lines per file) against
       # complexity-baseline.json, which may only shrink.
       - name: Complexity against the baseline
         run: python scripts/check_complexity.py
+
+      - name: Non-increasing dependency baseline
+        run: python scripts/check_dependencies.py
+
+      - name: Public API breakage check (griffe-equivalent stdlib AST)
+        run: python scripts/check_api.py
+
+      - name: Link and anchor check (linkcheck)
+        run: python scripts/check_links.py
 
   examples:
     name: Examples
@@ -216,3 +235,61 @@ jobs:
           python examples/03_configure_message_type.py
           python examples/04_corpus_commands.py
           python examples/05_faces_commands.py
+
+  staged-install:
+    name: Staged Unix install (GNUmakefile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install the hash-pinned toolchain and this package
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+        run: scripts/ci-install.sh requirements/ci.txt
+
+      - name: Verify make DESTDIR install and generated manpage + completions
+        run: |
+          make DESTDIR="$RUNNER_TEMP/stage" PYTHON=python install
+          for f in bin/pain001-lsp share/man/man1/pain001-lsp.1 \
+                   share/bash-completion/completions/pain001-lsp \
+                   share/zsh/site-functions/_pain001-lsp \
+                   share/fish/vendor_completions.d/pain001-lsp.fish; do
+            test -s "$RUNNER_TEMP/stage/usr/local/$f" || { echo "missing $f"; exit 1; }
+          done
+          "$RUNNER_TEMP/stage/usr/local/bin/pain001-lsp" --version
+          make DESTDIR="$RUNNER_TEMP/stage" uninstall
+
+  reproducible:
+    name: Reproducible wheel and sdist build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install build tooling (hash-pinned)
+        run: pip install --require-hashes -r requirements/build.txt
+
+      - name: Build twice under SOURCE_DATE_EPOCH and compare SHA-256
+        run: python scripts/check_reproducible.py
+
+  devcontainer:
+    name: Devcontainer smoke build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build devcontainer image and verify Python toolchain
+        run: |
+          docker build -f .devcontainer/Dockerfile -t pain001-lsp-devcontainer .devcontainer
+          docker run --rm pain001-lsp-devcontainer python3 --version

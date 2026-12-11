@@ -7,6 +7,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance alignment (`.compliance.yml`, `GNUmakefile`
+  Unix staged `PREFIX`/`DESTDIR` install contract, `pkg/` verification and
+  packaging docs, `docs/MIGRATION.md`, `docs/packaging.md`,
+  `dependency-baseline.json`, and digest-pinned `.devcontainer/Dockerfile`).
+- CLI `--help` and `--version` parser (`pain001_lsp._cli.build_parser`) plus
+  build-time manpage (`pain001-lsp.1`) and bash, zsh and fish completion
+  generation (`scripts/gen_cli_docs.py`, `make man`, `make completions`).
+- In-house standard-library CI gates: AST public-API breakage checker
+  (`scripts/check_api.py`, `make api`), non-increasing third-party dependency
+  ratchet (`scripts/check_dependencies.py`, `make dependencies`), offline
+  Markdown/HTML link and author-link validator (`scripts/check_links.py`,
+  `make linkcheck`), and reproducible double-build SHA-256 check
+  (`scripts/check_reproducible.py`, `make reproducible`).
+- ClusterFuzzLite continuous PR fuzzing (`.clusterfuzzlite/`,
+  `.github/workflows/cflite-pr.yml`) and committed `fuzz/corpus/` seed replay
+  in `tests/test_fuzz_harness.py`.
+
+### Changed
+
+- Widened `pygls` compatibility to `>=2.1,<4` and upgraded locked `pygls` to
+  `3.0.0` in `poetry.lock` and `requirements/*.txt` (Dependabot #142, #143).
+- Moved the README demo URL to `cloudcdn.pro`, added the minimum-toolchain
+  policy matrix and family implementation-plan link, expanded the CI test
+  matrix across `ubuntu-latest` and `macos-latest`, and aligned
+  `.github/pull_request_template.md` with the canonical portfolio template.
+
 ## [0.0.96] - 2026-12-07
 
 ### Changed

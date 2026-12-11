@@ -145,10 +145,17 @@ def test_npm_installs_use_the_lockfile() -> None:
         ), f"npm install in {path.name}"
 
 
-def test_container_base_images_are_pinned_by_digest() -> None:
+@pytest.mark.parametrize(
+    "dockerfile",
+    [
+        ROOT / "Dockerfile",
+        ROOT / ".devcontainer" / "Dockerfile",
+        ROOT / ".clusterfuzzlite" / "Dockerfile",
+    ],
+    ids=lambda p: str(p.relative_to(ROOT)),
+)
+def test_container_base_images_are_pinned_by_digest(dockerfile: Path) -> None:
     """OpenSSF Scorecard Pinned-Dependencies: FROM lines carry a digest."""
-    froms = re.findall(
-        r"^FROM\s+(\S+)", (ROOT / "Dockerfile").read_text(), re.M
-    )
+    froms = re.findall(r"^FROM\s+(\S+)", dockerfile.read_text(), re.M)
     assert froms
     assert all(re.search(r"@sha256:[0-9a-f]{64}$", f) for f in froms), froms

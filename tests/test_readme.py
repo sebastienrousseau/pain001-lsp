@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -52,17 +53,17 @@ def test_no_template_placeholder_is_left():
     assert "{{" not in _text()
 
 
+DEMO_URL = "https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.97.gif"
+
+
 def test_badges_are_28_pixel_shields_then_the_demo():
     text = _text()
     badges = re.findall(r'<img src="([^"]+)"[^>]*height="(\d+)"', text)
     assert len(badges) >= 6
     assert {height for _, height in badges} == {"28"}
     assert all("style=for-the-badge" in src for src, _ in badges)
-    assert text.index(f'src="{RAW}.github/demo.gif"') > text.index("height=")
+    assert text.index(f'src="{DEMO_URL}"') > text.index("height=")
     assert (ROOT / ".github" / "demo.gif").is_file()
-
-
-RAW = "https://raw.githubusercontent.com/sebastienrousseau/pain001-lsp/main/"
 
 
 def test_every_image_is_an_absolute_https_url():
@@ -70,9 +71,11 @@ def test_every_image_is_an_absolute_https_url():
     sources = re.findall(r'<img src="([^"]+)"', _text())
     assert sources
     assert [src for src in sources if not src.startswith("https://")] == []
-    for src in sources:
-        if src.startswith(RAW):
-            assert (ROOT / src.removeprefix(RAW)).is_file(), src
+    assert [
+        src
+        for src in sources
+        if urlparse(src).hostname == "raw.githubusercontent.com"
+    ] == []
 
 
 def _python_snippets() -> list[str]:

@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-lsp/main/.github/demo.gif" alt="pain001-lsp demo: the diagnostics, completion and hover helpers the server runs on every edit, then the missing-fields quick fix, against sample payment records" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-lsp/v1/images/demo-0.0.97.gif" alt="pain001-lsp demo: the diagnostics, completion and hover helpers the server runs on every edit, then the missing-fields quick fix, against sample payment records" width="100%" />
 </p>
 
 ---
@@ -67,9 +67,9 @@
 python -m pip install pain001-lsp
 ```
 
-> **Latest release: v0.0.96**: released with pain001 0.0.96. Diagnostics,
+> **Latest release: v0.0.97**: released with pain001 0.0.97. Diagnostics,
 > completion and the editor commands are unchanged; the package now
-> requires pain001 0.0.96.
+> requires pain001 0.0.97.
 
 The package installs a `pain001-lsp` console command and pulls in the core
 [`pain001`][pain001] library, [`pygls`][pygls] and `jsonschema`. To keep the
@@ -104,17 +104,33 @@ the `...` menu, *Install from VSIX...*. The extension starts the
 `pain001-lsp` command, so install the Python package as well. Its source is
 in [`editors/vscode/`](https://github.com/sebastienrousseau/pain001-lsp/tree/main/editors/vscode/).
 
+### Distribution packages and static binaries
+
+`pain001-lsp` is pure Python, so standalone static (`musl`) binaries are not
+applicable; use `pipx`, `uv tool` or the GHCR container image for isolated
+deployments. Packagers can stage the launcher, generated manpage
+(`pain001-lsp.1`) and bash/zsh/fish completions via `make DESTDIR=/tmp/stage
+install`; distribution packaging notes and Repology tracking status live in
+[`docs/packaging.md`](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/packaging.md).
+
 ---
 
 ## Requirements
 
 - Python 3.11 or newer, tested in CI on 3.11, 3.12, 3.13 and 3.14 on
-  Linux ([toolchain policy](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/POLICIES.md)). The package is pure Python
+  Linux and macOS ([toolchain policy](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/POLICIES.md)). The package is pure Python
   and runs wherever its dependencies do: macOS, Linux and Windows.
-- `pain001` 0.0.96 or newer (below 1.0), `pygls` 2.1 or newer (below 3) and
-  `jsonschema` 4.17 or newer (below 5), installed automatically.
+- `pain001` 0.0.97 or newer (below 1.0), `pygls` 2.1 or newer (below 4,
+  locked at 3.0.0) and `jsonschema` 4.17 or newer (below 5), installed
+  automatically.
 - An editor with a Language Server Protocol client (Neovim, VS Code, Helix,
   Emacs, Sublime Text LSP and others).
+
+| Axis | Minimum toolchain policy |
+| :--- | :--- |
+| Python floor | `>= 3.11` (matches the `pain001` suite minimum toolchain) |
+| CI matrix | CPython 3.11, 3.12, 3.13 and 3.14 on Linux (`ubuntu-latest`) and macOS (`macos-latest`) |
+| Floor raise rule | Raised only when an upstream Python minor reaches end-of-life or a security fix requires it, recorded in [`docs/POLICIES.md`](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/POLICIES.md) and `CHANGELOG.md` |
 
 ---
 
@@ -291,8 +307,9 @@ types. Each diagnostic is
 | `pain001.messageType` | VS Code setting | Message type, one of the thirteen the core supports. |
 | `pain001.filePattern` | VS Code setting | Glob of the JSON files sent to the server (default `**/*.json`); `**/*.pain.json`, for example, keeps completion, hover and formatting out of other JSON files. |
 
-`pain001-lsp` takes no command-line options: it speaks LSP over stdio from
-the first byte. A message type the core does not support is ignored, and
+`pain001-lsp` speaks LSP over stdio from the first byte when launched with
+no flags; `--help` and `--version` print usage or the package version and
+exit immediately. A message type the core does not support is ignored, and
 the previous one stays active.
 
 ---
@@ -382,6 +399,9 @@ Report vulnerabilities according to [`SECURITY.md`](https://github.com/sebastien
 [API reference](https://sebastienrousseau.com/pain001-lsp/api.html) ·
 [Developer docs](https://github.com/sebastienrousseau/pain001-lsp/blob/main/DEVELOPMENT.md) ·
 [Family map](#the-pain001-lsp-ecosystem) ·
+[Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/MIGRATION.md) ·
+[Packaging](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/packaging.md) ·
 [Architecture](https://github.com/sebastienrousseau/pain001-lsp/blob/main/ARCHITECTURE.md) · [Releasing](https://github.com/sebastienrousseau/pain001-lsp/blob/main/RELEASING.md) ·
 [Contributing](https://github.com/sebastienrousseau/pain001-lsp/blob/main/CONTRIBUTING.md) ·
 [Changelog](https://github.com/sebastienrousseau/pain001-lsp/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/sebastienrousseau/pain001-lsp/blob/main/ROADMAP.md) ·

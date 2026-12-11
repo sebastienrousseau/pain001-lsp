@@ -59,6 +59,7 @@ from pain001.constants import valid_xml_types
 from pygls.lsp.server import LanguageServer
 
 from pain001_lsp import __version__, _corpus, _diagnostics, _faces, _records
+from pain001_lsp._cli import build_parser
 from pain001_lsp._corpus import (
     CORPUS_GET_COMMAND,
     CORPUS_LIST_COMMAND,
@@ -484,8 +485,9 @@ server.command(_faces.FACES_LIST_COMMAND)(_faces.faces_list_command)
 server.command(_faces.FACES_PROJECT_COMMAND)(_faces.faces_project_command)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Start the ``pain001-lsp`` language server over stdio."""
+    build_parser().parse_args(argv)
     server.start_io()
 
 

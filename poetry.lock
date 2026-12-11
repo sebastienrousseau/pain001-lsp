@@ -1150,14 +1150,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.96"
+version = "0.0.97"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.96-py3-none-any.whl", hash = "sha256:20fd4915193979fde613c9079dca001569adf89364765ddf26fa410bf98cc1a5"},
-    {file = "pain001-0.0.96.tar.gz", hash = "sha256:672e956c741f0260336f915b5de2795baef1174581da65df52879de488192099"},
+    {file = "pain001-0.0.97-py3-none-any.whl", hash = "sha256:34c21a3d1213a69bd7f4627bb31f774313da805590952ea376f2fc37e42b2930"},
+    {file = "pain001-0.0.97.tar.gz", hash = "sha256:344b5119524a384e2f94cfdfb2c83be3d226447aea5d381df61456a4a6c3c376"},
 ]
 
 [package.dependencies]
@@ -1254,14 +1254,14 @@ files = [
 
 [[package]]
 name = "pygls"
-version = "2.1.1"
+version = "3.0.0"
 description = "A pythonic generic language server (pronounced like 'pie glass')"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pygls-2.1.1-py3-none-any.whl", hash = "sha256:510a6dea2476177230c7d851125e5948efdf3fdb9ebfd8543fc434972f8faed4"},
-    {file = "pygls-2.1.1.tar.gz", hash = "sha256:1da03ba9053201bb337dcdd8d121df70feb2a91e1a0dcc74de5da79755b1a201"},
+    {file = "pygls-3.0.0-py3-none-any.whl", hash = "sha256:1d1402667a045a157d770be6581a06214e7fe6cd0d2e70da55a057209d548fca"},
+    {file = "pygls-3.0.0.tar.gz", hash = "sha256:dc13873fda9b194120d5b0cb30491fdf77b2ff2b59632fd7f17b04b8814dbbd4"},
 ]
 
 [package.dependencies]
@@ -1948,4 +1948,4 @@ docs = ["jinja2", "sphinx", "sphinx_rtd_theme"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "cf2c23887d733a33dd64f694f6d6ccedc9a1e30f6c1aaba6dace6ac88add8435"
+content-hash = "79e1425a3a205892e63ba02e6f3f2a082b59e6bd625ea1ca309cf2c20e14eec4"

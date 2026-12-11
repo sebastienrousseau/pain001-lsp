@@ -26,7 +26,9 @@ spawn a process.
 
 ## Consequences
 
-`main()` calls `server.start_io()` and nothing else. The stdio
+`main()` parses only `--help` and `--version` (so operators and manpage
+generators can inspect the binary without hanging on stdin) and
+otherwise calls `server.start_io()` with no network listener. The stdio
 end-to-end test spawns the real server as a subprocess and completes
 the initialize handshake; a remote-editing setup uses the editor's own
 remote mechanism, not a server socket.
