@@ -1,0 +1,11 @@
+{
+  "poetry.lock": 56,
+  "pyproject.toml:runtime": 3,
+  "requirements/audit.txt": 29,
+  "requirements/build.txt": 63,
+  "requirements/ci.txt": 77,
+  "requirements/docs-lint.txt": 1,
+  "requirements/docs.txt": 51,
+  "requirements/fuzz.txt": 22,
+  "requirements/runtime.txt": 21
+}

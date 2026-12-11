@@ -42,7 +42,9 @@ jobs:
         run: scripts/ci-install.sh requirements/docs.txt
 
       - name: Build the manual
-        run: make docs PYTHON=python
+        run: |
+          make docs PYTHON=python
+          python scripts/check_links.py --html docs/_build/html
 
   linkcheck:
     name: Link check
@@ -67,4 +69,6 @@ jobs:
         run: scripts/ci-install.sh requirements/docs.txt
 
       - name: Check every link in the manual
-        run: make linkcheck PYTHON=python
+        run: |
+          make linkcheck PYTHON=python
+          python -m sphinx -W --keep-going -b linkcheck docs docs/_build/linkcheck

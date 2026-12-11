@@ -27,7 +27,7 @@ pain001-lsp = "pain001_lsp.server:main"
 [tool.poetry.dependencies]
 python = ">=3.11,<4.0"
 pain001 = ">=0.0.96,<1"
-pygls = ">=2.1,<3"
+pygls = ">=2.1,<4"
 jsonschema = ">=4.17,<5"
 
 [tool.poetry.group.dev.dependencies]
@@ -124,7 +124,7 @@ skip_covered = false
 # Spelling gate for the docs-lint job and the pre-commit hook (run
 # `codespell` from the repository root). Generated, vendored and binary
 # trees are skipped rather than taught to the dictionary.
-skip = "./.git,./.venv,./.mypy_cache,./.ruff_cache,./.pytest_cache,./.benchmarks,./htmlcov,./docs/_build,./mutants,./editors/vscode/node_modules,./editors/vscode/out,./releases,./CHANGELOG.md,./poetry.lock,./requirements/*.txt,*.lock,*.json,*.gif,.coverage,coverage.xml"
+skip = "./.git,./.venv,./.mypy_cache,./.ruff_cache,./.pytest_cache,./.benchmarks,./build,./fuzz/corpus,./htmlcov,./docs/_build,./mutants,./editors/vscode/node_modules,./editors/vscode/out,./releases,./CHANGELOG.md,./poetry.lock,./requirements/*.txt,*.lock,*.json,*.gif,.coverage,coverage.xml"
 # "froms": Dockerfile FROM lines, in tests/test_workflow_pinning.py.
 ignore-words-list = "froms"
 quiet-level = 3
@@ -175,6 +175,14 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "jsonschema.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "radon.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "complexipy.*"
 ignore_missing_imports = true
 
 [tool.mutmut]

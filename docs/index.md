@@ -21,6 +21,8 @@ development
 COMPARISON
 BENCHMARKS
 POLICIES
+MIGRATION
+packaging
 adr/index
 roadmap
 changelog

@@ -35,12 +35,13 @@ jobs:
           REF: ${{ github.head_ref || github.ref_name }}
         run: scripts/ci-install.sh requirements/fuzz.txt
 
-      - name: Fuzz
+      - name: Replay committed corpus and fuzz
         env:
           FUZZ_SECONDS: ${{ github.event_name == 'schedule' && '1800' || '120' }}
         run: |
-          mkdir -p crashes
-          python fuzz/fuzz_documents.py \
+          mkdir -p crashes work
+          python fuzz/fuzz_documents.py fuzz/corpus/*
+          python fuzz/fuzz_documents.py work fuzz/corpus \
             -max_total_time="$FUZZ_SECONDS" \
             -artifact_prefix=crashes/
 

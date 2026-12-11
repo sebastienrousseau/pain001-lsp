@@ -1254,14 +1254,14 @@ files = [
 
 [[package]]
 name = "pygls"
-version = "2.1.1"
+version = "3.0.0"
 description = "A pythonic generic language server (pronounced like 'pie glass')"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pygls-2.1.1-py3-none-any.whl", hash = "sha256:510a6dea2476177230c7d851125e5948efdf3fdb9ebfd8543fc434972f8faed4"},
-    {file = "pygls-2.1.1.tar.gz", hash = "sha256:1da03ba9053201bb337dcdd8d121df70feb2a91e1a0dcc74de5da79755b1a201"},
+    {file = "pygls-3.0.0-py3-none-any.whl", hash = "sha256:1d1402667a045a157d770be6581a06214e7fe6cd0d2e70da55a057209d548fca"},
+    {file = "pygls-3.0.0.tar.gz", hash = "sha256:dc13873fda9b194120d5b0cb30491fdf77b2ff2b59632fd7f17b04b8814dbbd4"},
 ]
 
 [package.dependencies]
@@ -1948,4 +1948,4 @@ docs = ["jinja2", "sphinx", "sphinx_rtd_theme"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "cf2c23887d733a33dd64f694f6d6ccedc9a1e30f6c1aaba6dace6ac88add8435"
+content-hash = "9cd09eb4b1f7f712adad477d690a23a746614fa367d224318a40964f7657e9ad"

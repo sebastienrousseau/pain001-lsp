@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 
 HARNESS = Path(__file__).resolve().parents[1] / "fuzz" / "fuzz_documents.py"
+CORPUS = Path(__file__).resolve().parents[1] / "fuzz" / "corpus"
 
 
 class _Provider:
@@ -77,3 +78,16 @@ def test_harness_accepts_seeded_inputs(
 ) -> None:
     """No handler raises or returns a non-list on a seeded input."""
     harness.test_one_input(seed.to_bytes(4, "little") * 8)
+
+
+@pytest.mark.parametrize(
+    "seed_file",
+    sorted(CORPUS.iterdir()),
+    ids=lambda p: p.name,
+)
+def test_harness_replays_committed_corpus(
+    harness: types.ModuleType, seed_file: Path
+) -> None:
+    """Every committed seed and regression input in fuzz/corpus/ replays cleanly."""
+    assert seed_file.is_file()
+    harness.test_one_input(seed_file.read_bytes())

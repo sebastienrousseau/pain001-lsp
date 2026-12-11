@@ -1,6 +1,8 @@
 {
   "name": "pain001-lsp",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
   },
