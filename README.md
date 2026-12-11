@@ -181,7 +181,7 @@ apply the same rules.
 | :--- | :--- | :--- |
 | [`pain001`](https://github.com/sebastienrousseau/pain001) | Core library, CLI and REST API: generate and validate ISO 20022 payment files from CSV, JSON and other data | You produce payment files in code, scripts or a service |
 | [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server exposing the library as agent tools | You work with payment data from an AI assistant |
-| **`pain001-lsp`** | Language Server for the payment-data records that drive generation | You author or review those records in an editor (this package) |
+| **[`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp)** | Language Server for the payment-data records that drive generation | You author or review those records in an editor (this package) |
 | [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 requests for transfer to `pain.001` flat records | Your transfers still arrive as MT101 |
 | [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel `.xlsx` reader for flat-record payment data | Finance teams keep payments in a spreadsheet |
 | [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
