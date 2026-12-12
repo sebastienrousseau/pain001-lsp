@@ -66,8 +66,7 @@ python -m pip install pain001-lsp
 ```
 
 > **Latest release: v0.0.98**: released with pain001 0.0.98. Diagnostics,
-> completion and the editor commands are unchanged; pre-tag CI keeps
-> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI.
+> completion and the editor commands are unchanged; requires `pain001 >= 0.0.98`.
 
 The package installs a `pain001-lsp` console command and pulls in the core
 [`pain001`](https://github.com/sebastienrousseau/pain001) library, [`pygls`](https://github.com/openlawlibrary/pygls) and `jsonschema`. To keep the
@@ -118,7 +117,7 @@ install`; distribution packaging notes and Repology tracking status live in
 - Python 3.11 or newer, tested in CI on 3.11, 3.12, 3.13 and 3.14 on
   Linux and macOS ([toolchain policy](https://github.com/sebastienrousseau/pain001-lsp/blob/main/docs/POLICIES.md)). The package is pure Python
   and runs wherever its dependencies do: macOS, Linux and Windows.
-- `pain001` 0.0.97 or newer (below 1.0), `pygls` 2.1 or newer (below 4,
+- `pain001` 0.0.98 or newer (below 1.0), `pygls` 2.1 or newer (below 4,
   locked at 3.0.0) and `jsonschema` 4.17 or newer (below 5), installed
   automatically.
 - An editor with a Language Server Protocol client (Neovim, VS Code, Helix,

@@ -22,7 +22,7 @@ deployment artifact, use the digest-pinned multi-arch container image on GHCR.
 
 ## Dependency pin model
 
-- `pyproject.toml` declares ranges (`pain001 >= 0.0.97, < 1`,
+- `pyproject.toml` declares ranges (`pain001 >= 0.0.98, < 1`,
   `pygls >= 2.1, < 4`, `jsonschema >= 4.17, < 5`); `poetry.lock` pins the
   locked test environment verified in CI.
 - `requirements/*.txt` are hash-pinned (`pip install --require-hashes`) for
