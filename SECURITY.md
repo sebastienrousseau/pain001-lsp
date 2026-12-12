@@ -2,6 +2,16 @@
 
 # Security Policy
 
+## Supported Versions
+
+`pain001-lsp` ships in lockstep with the [`pain001`](https://github.com/sebastienrousseau/pain001)
+suite. While pre-`1.0`, the latest released `0.0.x` receives security fixes.
+
+| Version | Status | Receives security fixes? |
+| :--- | :--- | :--- |
+| `0.0.98` (latest) | Current | ✅ Yes |
+| `0.0.97` | Prior | ❌ No, upgrade |
+
 ## Reporting Security Vulnerabilities
 
 If you discover a security vulnerability in pain001-lsp, please email

@@ -134,6 +134,23 @@ def test_a_requirements_floor_behind_the_release_fails(
     ]
 
 
+def test_previous_patch_floor_passes_on_branch_and_fails_on_tag(
+    verify: ModuleType, tree: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """PR branches allow ``patch - 1`` before Wave 1 PyPI; tags require exact."""
+    prev = "0.0.73"
+    for rel in ("pyproject.toml", "requirements/runtime.in"):
+        path = tree / rel
+        path.write_text(path.read_text().replace(f">={V}", f">={prev}"))
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/feat/v0.0.74")
+    assert verify.check(tree) == []
+    monkeypatch.setenv("GITHUB_REF", f"refs/tags/v{V}")
+    assert verify.check(tree) == [
+        f"pyproject.toml pain001 floor: {prev}, expected {V}",
+        f"requirements/runtime.in pain001 floor: {prev}, expected {V}",
+    ]
+
+
 def test_an_unfloored_requirement_fails(
     verify: ModuleType, tree: Path
 ) -> None:

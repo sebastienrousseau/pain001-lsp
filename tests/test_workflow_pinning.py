@@ -124,6 +124,7 @@ def test_the_pinning_rule(args: list[str], pinned: bool) -> None:
         *sorted(WORKFLOWS.glob("*.yml")),
         ROOT / "Dockerfile",
         ROOT / INSTALLER,
+        ROOT / ".clusterfuzzlite" / "build.sh",
     ],
     ids=lambda p: p.name,
 )
